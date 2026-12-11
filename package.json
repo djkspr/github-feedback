@@ -1,0 +1,31 @@
+{
+  "name": "github-feedback",
+  "version": "1.0.0",
+  "description": "Signalements (bug, suggestion) envoyés depuis une appli → tickets GitHub, et retour vers la personne à la fermeture du ticket",
+  "license": "MIT",
+  "author": "djkspr",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/djkspr/github-feedback.git"
+  },
+  "main": "src/index.js",
+  "type": "commonjs",
+  "exports": {
+    ".": "./src/index.js",
+    "./testing": "./src/testing/fake-github.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "fake-github": "src/testing/fake-github.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\""
+  }
+}

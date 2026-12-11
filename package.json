@@ -1,5 +1,5 @@
 {
-  "name": "github-feedback",
+  "name": "@djkspr/github-feedback",
   "version": "1.0.0",
   "description": "Signalements (bug, suggestion) envoyés depuis une appli → tickets GitHub, et retour vers la personne à la fermeture du ticket",
   "license": "MIT",
@@ -27,5 +27,16 @@
   },
   "scripts": {
     "test": "node --test"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "github",
+    "issues",
+    "feedback",
+    "bug-report",
+    "webhook",
+    "express"
+  ]
 }

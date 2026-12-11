@@ -2,7 +2,7 @@
 'use strict';
 
 // Faux GitHub pour les tests des signalements : garde les tickets créés et sert leurs commentaires.
-// Dans un test : const { createFakeGithub } = require('github-feedback/testing') ; en ligne de commande (tests e2e) :
+// Dans un test : const { createFakeGithub } = require('@djkspr/github-feedback/testing') ; en ligne de commande (tests e2e) :
 // `npx fake-github 3999`.
 //
 //   POST /repos/:owner/:repo/issues               crée un ticket (number, html_url)

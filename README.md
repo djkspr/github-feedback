@@ -1,4 +1,4 @@
-# github-feedback
+# @djkspr/github-feedback
 
 « Signaler un problème » / « Proposer une idée » depuis une appli : le signalement devient un ticket GitHub, et la
 personne est prévenue quand le ticket est fermé, avec l'explication écrite en dernier commentaire.
@@ -7,10 +7,8 @@ Utilisée par Les Brasseurs du Pastel, Mantrailing et FamillyGrocery. CommonJS, 
 
 ## Installation
 
-Depuis l'archive GitHub de la version (pas besoin de git ni de jeton sur le serveur, le dépôt est public) :
-
 ```sh
-npm install https://github.com/djkspr/github-feedback/archive/refs/tags/v1.0.0.tar.gz
+npm install @djkspr/github-feedback
 ```
 
 ## Ce que fait la bibliothèque, et ce qui reste au projet
@@ -26,7 +24,7 @@ npm install https://github.com/djkspr/github-feedback/archive/refs/tags/v1.0.0.t
 ## Utilisation
 
 ```js
-const { createGithubIssues, formatIssue, decodeImage, githubWebhook, GithubError } = require('github-feedback');
+const { createGithubIssues, formatIssue, decodeImage, githubWebhook, GithubError } = require('@djkspr/github-feedback');
 
 const github = createGithubIssues({
   token: process.env.GITHUB_TOKEN, // jeton à accès fin : ce dépôt seul, « Issues : lecture et écriture »
@@ -97,7 +95,7 @@ app.post(
 ### Tests
 
 ```js
-const { createFakeGithub } = require('github-feedback/testing');
+const { createFakeGithub } = require('@djkspr/github-feedback/testing');
 const fake = createFakeGithub();
 fake.server.listen(0);
 // createGithubIssues({ …, apiUrl: `http://127.0.0.1:${fake.server.address().port}` })
@@ -110,9 +108,9 @@ En ligne de commande, pour les tests de bout en bout : `npx fake-github 3999`.
 
 ```sh
 npm test
-npm version minor            # ou patch / major
+npm version minor            # ou patch / major : met à jour package.json et crée le tag
 git push --follow-tags
+npm publish                  # demande le code de double authentification
 ```
 
-Puis, dans chaque projet : `npm install https://github.com/djkspr/github-feedback/archive/refs/tags/v1.1.0.tar.gz`.
-Ne jamais déplacer un tag déjà publié : les package-lock.json des projets gardent l'empreinte de son archive.
+Puis, dans chaque projet : `npm install @djkspr/github-feedback@latest`.

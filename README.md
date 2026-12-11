@@ -7,10 +7,10 @@ Utilisée par Les Brasseurs du Pastel, Mantrailing et FamillyGrocery. CommonJS, 
 
 ## Installation
 
-Depuis l'archive publiée avec chaque version (pas besoin de git ni de jeton sur le serveur) :
+Depuis l'archive GitHub de la version (pas besoin de git ni de jeton sur le serveur, le dépôt est public) :
 
 ```sh
-npm install https://github.com/djkspr/github-feedback/releases/download/v1.0.0/github-feedback-1.0.0.tgz
+npm install https://github.com/djkspr/github-feedback/archive/refs/tags/v1.0.0.tar.gz
 ```
 
 ## Ce que fait la bibliothèque, et ce qui reste au projet
@@ -112,8 +112,7 @@ En ligne de commande, pour les tests de bout en bout : `npx fake-github 3999`.
 npm test
 npm version minor            # ou patch / major
 git push --follow-tags
-npm pack
-gh release create v1.1.0 github-feedback-1.1.0.tgz --generate-notes
 ```
 
-Puis, dans chaque projet : `npm install <adresse de la nouvelle archive>`.
+Puis, dans chaque projet : `npm install https://github.com/djkspr/github-feedback/archive/refs/tags/v1.1.0.tar.gz`.
+Ne jamais déplacer un tag déjà publié : les package-lock.json des projets gardent l'empreinte de son archive.

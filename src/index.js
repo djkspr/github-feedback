@@ -4,6 +4,7 @@ const { formatIssue, oneLine, stripCategory, DEFAULT_CATEGORIES } = require('./f
 const { createGithubIssues, GithubError } = require('./client');
 const { decodeImage, sniffImage } = require('./image');
 const { githubWebhook, verifySignature } = require('./webhook');
+const { feedbackRateLimit, createMemoryStore } = require('./rate-limit');
 
 module.exports = {
   formatIssue,
@@ -16,4 +17,6 @@ module.exports = {
   sniffImage,
   githubWebhook,
   verifySignature,
+  feedbackRateLimit,
+  createMemoryStore,
 };

@@ -15,7 +15,8 @@ npm install @djkspr/github-feedback
 
 | Bibliothèque | Projet |
 |---|---|
-| Mise en forme du ticket (préfixe, étiquettes, contexte, capture) | Validation de la requête, limites de débit |
+| Mise en forme du ticket (préfixe, étiquettes, contexte, capture) | Validation de la requête |
+| Limite du nombre de signalements (mécanisme) | Combien, par qui (compte, appareil, IP), quel message |
 | Appel à l'API GitHub, dernier commentaire | Qui signale (compte, famille, anonyme) |
 | Vérification d'une capture d'écran (signature du fichier) | Où la capture est gardée et servie |
 | Webhook signé « ticket fermé / rouvert » | Comment prévenir la personne (e-mail, push…) |
@@ -68,6 +69,36 @@ Après une recherche, la carte ne s'affiche plus.
 
 Les valeurs de `meta` et le titre passent par `oneLine` : impossible d'y glisser un retour à la ligne (et donc une
 fausse ligne « Signalé par »), du HTML, un lien ou une image. La description est gardée telle quelle.
+
+### Limiter le nombre de signalements
+
+Chaque signalement ouvre un ticket public et consomme le quota du jeton GitHub : un script en boucle ne doit pas
+pouvoir en créer des centaines. `feedbackRateLimit` est un middleware Express, à placer avant la lecture du corps ou de
+la capture (une requête refusée n'envoie rien pour rien).
+
+```js
+const { feedbackRateLimit } = require('@djkspr/github-feedback');
+
+const feedbackLimit = feedbackRateLimit({
+  limit: 5, // envois par fenêtre (défaut 5), ou (req) => nombre, ex. plus pour l'équipe
+  windowMs: 60 * 60 * 1000, // fenêtre (défaut 1 h)
+  key: (req) => req.user?.id, // qui est compté (défaut : adresse IP ; null → adresse IP)
+  skip: () => process.env.RATE_LIMIT_DISABLED === '1', // tests automatisés
+  countFailed: false, // un envoi refusé (400, GitHub en panne → 502) est rendu (défaut : compté)
+  message: 'Trop de signalements, réessaie dans une heure.', // ou (req, info) => texte traduit
+  // onLimited: (req, res, info) => res.status(429).json({ … }), // réponse entièrement libre
+});
+router.post('/feedback', authenticate, feedbackLimit, upload.single('screenshot'), createFeedback);
+```
+
+Réponse par défaut : `429 { error, retryAfter }` avec les en-têtes `Retry-After` et `RateLimit-Limit / -Remaining /
+-Reset` (`headers: false` pour les retirer). Insister pendant le blocage ne le prolonge pas.
+
+Hors Express : `await feedbackLimit.check(cle)` → `{ allowed, remaining, retryAfter, … }` ; `feedbackLimit.reset(cle)`.
+
+Les compteurs sont gardés en mémoire, ce qui suffit pour une API d'un seul processus. Pour plusieurs processus, passer
+`store` : un objet `{ hit(key, windowMs) → { count, resetAt }, decrement(key), reset(key) }`, méthodes synchrones ou
+asynchrones (Redis, base…). Le stockage par défaut est `createMemoryStore()`.
 
 ### Webhook : prévenir la personne à la fermeture
 
